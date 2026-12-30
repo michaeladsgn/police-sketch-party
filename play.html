@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d6ae82">
+<title>Police Sketch Party</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto+Slab:wght@900&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="sheet">
+    <h1 class="worn"><a href="index.html" data-t="name"></a></h1>
+    <div class="head-tools">
+      <button type="button" class="btn ghost small" id="full" data-t="full"></button>
+      <div class="lang" role="group" data-al="language"><button type="button" data-lang="en" aria-label="EN, English">EN</button><button type="button" data-lang="bg" aria-label="БГ, Български">БГ</button></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs" role="tablist" data-al="sections">
+      <button type="button" class="tab" role="tab" id="tab-rules" aria-controls="p-rules" data-t="tRules"></button>
+      <button type="button" class="tab" role="tab" id="tab-deck" aria-controls="p-deck" data-t="tDeck"></button>
+      <button type="button" class="tab" role="tab" id="tab-teams" aria-controls="p-teams" data-t="tTeams"></button>
+      <button type="button" class="tab" role="tab" id="tab-play" aria-controls="p-play" data-t="tPlay"></button>
+      <button type="button" class="tab" role="tab" id="tab-score" aria-controls="p-score" data-t="tScore"></button>
+      <button type="button" class="tab" role="tab" id="tab-gallery" aria-controls="p-gallery" data-t="tGallery"></button>
+    </div>
+
+    <section role="tabpanel" id="p-rules" aria-labelledby="tab-rules">
+      <aside class="sheet clip" id="clip" hidden>
+        <h2 data-t="vidH"></h2>
+        <div class="clip-frame"></div>
+        <a id="clipBy" target="_blank" rel="noopener"></a>
+      </aside>
+      <div class="cards">
+        <article class="sheet"><h2 data-t="ideaH"></h2><p data-t="ideaP"></p></article>
+        <article class="sheet"><h2 data-t="rolesH"></h2><ul data-t="rolesL"></ul></article>
+        <article class="sheet golden"><p data-t="golden"></p></article>
+        <article class="sheet"><h2 data-t="timeH"></h2><ol class="turn-steps" data-t="timeP"></ol></article>
+        <article class="sheet"><h2 data-t="pointsH"></h2><div data-t="pointsL"></div></article>
+        <article class="sheet ok"><h2 data-t="okH"></h2><ul data-t="okL"></ul></article>
+        <article class="sheet bad"><h2 data-t="badH"></h2><ul data-t="badL"></ul></article>
+        <article class="sheet"><h2 data-t="foulH"></h2><p data-t="foulP"></p></article>
+        <article class="sheet"><h2 data-t="winH"></h2><p data-t="winP"></p></article>
+        <article class="sheet wide"><h2 data-t="kindH"></h2><div data-t="kindP"></div></article>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="p-deck" aria-labelledby="tab-deck" hidden>
+      <div class="sheet panel">
+        <h2 data-t="deckH"></h2>
+        <p data-t="deckP"></p>
+        <div class="row">
+          <label class="btn red" for="deckFiles" data-t="addPhotos"></label>
+          <input type="file" id="deckFiles" class="sr-only" accept="image/*" multiple>
+          <label class="btn ghost" for="deckFolder" id="folderBtn" data-t="addFolder"></label>
+          <input type="file" id="deckFolder" class="sr-only" webkitdirectory multiple>
+          <button type="button" class="btn ghost" id="deckClear" data-t="clearAll"></button>
+        </div>
+        <label class="check"><input type="checkbox" id="starters"> <span id="startersL"></span></label>
+        <p class="hint" id="deckInfo" aria-live="polite"></p>
+        <form class="unlock" id="unlock" hidden>
+          <p data-t="unlockP"></p>
+          <a class="btn red" id="buy" data-t="buyB" target="_blank" rel="noopener"></a>
+          <div id="keyBox">
+            <p style="margin-top:1rem" data-t="keyHave"></p>
+            <div class="row">
+              <input type="text" id="key" data-ph="keyPh" data-al="keyPh" autocomplete="off" spellcheck="false">
+              <button type="submit" class="btn" id="keyBtn" data-t="unlockB"></button>
+            </div>
+            <p class="hint" id="keyMsg" role="status"></p>
+          </div>
+        </form>
+        <div class="shots" id="deck"></div>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="p-teams" aria-labelledby="tab-teams" hidden>
+      <div class="sheet panel">
+        <h2 data-t="teamsH"></h2>
+        <label for="names" data-t="namesL"></label>
+        <textarea id="names" data-ph="namesPh"></textarea>
+        <div class="row" style="margin-top:.7rem">
+          <button type="button" class="btn red" id="shuffle" data-t="shuffle"></button>
+          <button type="button" class="btn ghost" id="toBoard" data-t="toBoard" disabled></button>
+        </div>
+        <h3 data-t="orderH"></h3>
+        <ol class="pairs" id="pairs" aria-live="polite"></ol>
+        <p class="hint" data-t="oddP"></p>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="p-play" aria-labelledby="tab-play" hidden>
+      <div class="sheet panel ready" id="ready">
+        <h2 id="whoseTurn"></h2>
+        <div class="big" aria-hidden="true">3:00</div>
+        <p data-t="readyP"></p>
+        <div class="row">
+          <button type="button" class="btn red" id="start" data-t="start"></button>
+          <button type="button" class="btn ghost" id="example" data-t="example"></button>
+        </div>
+        <p class="hint" id="left" aria-live="polite"></p>
+        <button type="button" class="btn small ghost" id="refill" data-t="refill"></button>
+      </div>
+      <div class="sheet stage" id="stage" role="region" data-al="turn" hidden>
+        <div class="st-clock">
+          <div class="st-digits" id="digits" role="timer"></div>
+          <div class="st-label" id="label" aria-live="polite"></div>
+        </div>
+        <div class="st-photo" id="photo"></div>
+        <div class="st-notes" role="group" data-al="notes">
+          <div class="no"><h2 data-t="dontSay"></h2><ul id="notesNo"></ul></div>
+          <div><h2 data-t="canSay"></h2><ul id="notesYes"></ul></div>
+        </div>
+        <div class="st-btns" id="btns"></div>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="p-score" aria-labelledby="tab-score" hidden>
+      <div class="sheet panel">
+        <h2 data-t="scoreH"></h2>
+        <form class="row" id="addTeam">
+          <input type="text" id="newTeam" data-ph="teamPh" data-al="teamName" autocomplete="off">
+          <button type="submit" class="btn red" data-t="addTeam"></button>
+        </form>
+        <ul class="teams" id="teams"></ul>
+        <div class="row">
+          <button type="button" class="btn ghost" id="nextTurn" data-t="nextTurn"></button>
+          <button type="button" class="btn ghost" id="newGame" data-t="newGame"></button>
+        </div>
+        <h3 data-t="rankH"></h3>
+        <ol class="ranking" id="ranking"></ol>
+        <p class="hint" data-t="savedP"></p>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="p-gallery" aria-labelledby="tab-gallery" hidden>
+      <div class="sheet panel">
+        <h2 data-t="galH"></h2>
+        <p data-t="galP"></p>
+        <div class="row">
+          <label class="btn red" for="galFiles" data-t="addDrawings"></label>
+          <input type="file" id="galFiles" class="sr-only" accept="image/*" multiple>
+          <button type="button" class="btn" id="slideshow" data-t="slideshow"></button>
+          <button type="button" class="btn ghost" id="galClear" data-t="clearAll"></button>
+        </div>
+        <p class="hint" id="galInfo" aria-live="polite"></p>
+        <div class="shots" id="gallery"></div>
+        <h3 data-t="qrH"></h3>
+        <p data-t="qrP"></p>
+        <form class="row" id="pollForm">
+          <input type="text" id="poll" placeholder="https://forms.gle/…" data-al="pollL" autocomplete="off" spellcheck="false">
+          <button type="submit" class="btn" data-t="makeQr"></button>
+          <label class="btn ghost" for="qrFile" data-t="upQr"></label>
+          <input type="file" id="qrFile" class="sr-only" accept="image/*">
+          <button type="button" class="btn ghost" id="qrRemove" data-t="remove" hidden></button>
+        </form>
+        <div class="qr-box" id="qr" hidden></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="show" id="show" role="dialog" aria-modal="true" data-al="slideshow" hidden>
+  <div class="top"><span class="num"></span><button type="button" class="btn ghost small" id="showClose" data-t="close"></button></div>
+  <button type="button" class="arrow prev" data-al="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <img alt="">
+  <button type="button" class="arrow next" data-al="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <p class="cap" aria-live="polite"></p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="qr.js"></script>
+<script src="play-text.js"></script>
+<script src="starters.js"></script>
+<script src="demo.js"></script>
+<script src="my-characters/list.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
