@@ -120,31 +120,13 @@ let deck = [];
 let used = store.get("used", []);
 const ready = STARTERS.map((x) => { const i = LANG === "bg" ? 1 : 0; return { id: x.id, url: "characters/" + x.id + ".svg", name: x.name[i], film: "", notes: { no: x.no[i], yes: x.yes[i] } }; });
 let useReady = store.get("starters", true);
-const all = () => (useReady ? ready : []).concat(folder, deck);
+const all = () => (useReady ? ready : []).concat(deck);
 
 /* "Character - Film.jpg" → name and film */
 function fromFileName(file) {
   const parts = file.replace(/^.*\//, "").replace(/\.[^.]+$/, "").normalize("NFC").split(/\s+[-–—]\s+/);
   return { name: parts[0].trim(), film: parts.slice(1).join(" - ").trim() };
 }
-/* Characters from the my-characters folder: one per line in list.js, works without internet or a server */
-let folder = [], example = null;
-const missing = [];
-for (const line of (typeof MY_CHARACTERS === "string" ? MY_CHARACTERS : "").split("\n")) {
-  if (!line.trim() || line.trim().startsWith("#")) continue;
-  let [file, ban = "", can = ""] = line.split("|").map((x) => x.trim());
-  const isEx = /^(example|пример)\s*:/i.test(file); file = file.replace(/^(example|пример)\s*:\s*/i, "");
-  const cut = (x) => x.split(";").map((y) => y.trim()).filter(Boolean);
-  const d = { id: "f:" + file, url: "my-characters/" + encodeURIComponent(file), ...fromFileName(file), ban, can: cut(can), bans: cut(ban) };
-  if (isEx) example = d; else folder.push(d);
-  const probe = new Image();
-  probe.onerror = () => { // a missing picture is skipped, the game goes on
-    folder = folder.filter((x) => x !== d); if (example === d) example = null;
-    missing.push(file); renderDeck();
-  };
-  probe.src = d.url;
-}
-if (!isFull) { folder = []; example = null; }
 const pool = () => all().filter((d) => !used.includes(d.id));
 
 async function loadDeck() {
@@ -155,7 +137,7 @@ async function loadDeck() {
 }
 function renderInfo() {
   const unnamed = deck.filter((d) => !d.name).length;
-  $("#deckInfo").textContent = t("deckCount", { n: deck.length + folder.length }) + (unnamed ? t("deckNoName", { n: unnamed }) : "") + (unlocked() ? "" : t("deckFree", { n: CONFIG.freePhotos })) + (isFull && missing.length ? " · " + t("missing", { n: missing.join(", ") }) : "");
+  $("#deckInfo").textContent = t("deckCount", { n: deck.length }) + (unnamed ? t("deckNoName", { n: unnamed }) : "") + (unlocked() ? "" : t("deckFree", { n: CONFIG.freePhotos }));
   $("#left").textContent = !all().length ? t("emptyDeck") : pool().length ? t("left", { n: pool().length }) : t("allPlayed");
   $("#refill").hidden = !used.length || !all().length;
   $("#deckClear").hidden = !deck.length;
@@ -163,8 +145,8 @@ function renderInfo() {
 }
 function renderDeck() {
   renderInfo();
-  const tile = (tag) => (d) => h("figure", { class: "drawing" }, h("img", { src: d.url, alt: "" }), h("figcaption", {}, h("span", { textContent: d.name }), h("span", { class: "tagline-s", textContent: t(tag) })));
-  const shown = [...(useReady ? ready.map(tile("ready")) : []), ...folder.map(tile("fromFolder"))];
+  const tile = (d) => h("figure", { class: "drawing" }, h("img", { src: d.url, alt: "" }), h("figcaption", {}, h("span", { textContent: d.name }), h("span", { class: "tagline-s", textContent: t("ready") })));
+  const shown = useReady ? ready.map(tile) : [];
   $("#deck").replaceChildren(...shown, ...deck.map((d, i) => h("figure", { class: "drawing" },
     h("img", { src: d.url, alt: d.name || "" }),
     h("input", { type: "text", class: "nm", value: d.name, placeholder: t("namePh"), "aria-label": t("namePh") + " " + (i + 1), autocomplete: "off",
@@ -347,8 +329,8 @@ const turn = (() => {
       else if (phase === "example") end();
       else if (!stage.hidden) { halt(); show(false); toast(t("turnWaits")); }
     },
-    example() { phase = "example"; left = TURN_SECONDS * 1000; showSuspect(example); open(); clock(); buttons();
-      if (example) { photo.append(h("span", { class: "st-tag", textContent: t("example") })); reveal(); } else photo.append(h("div", { class: "st-name", textContent: t("exName") })); }
+    example() { phase = "example"; left = TURN_SECONDS * 1000; showSuspect(null); open(); clock(); buttons();
+      photo.append(h("div", { class: "st-name", textContent: t("exName") })); }
   };
 })();
 $("#start").addEventListener("click", turn.start);
