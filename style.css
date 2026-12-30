@@ -143,6 +143,10 @@ p, li { text-wrap: pretty; }
 
 /* ---------- Game page ---------- */
 .app { width: min(100% - 2rem, 62rem); margin: 0 auto; padding: 1rem 0 3rem; }
+/* Demo links: in the header row on wide screens, a row of their own on phones */
+.demo-bar { display: flex; flex-wrap: wrap; gap: .5rem; }
+@media (max-width: 899px) { .demo-bar { order: 3; flex: 1 0 100%; } .demo-bar .btn { flex: 1 1 auto; } }
+.demo-bar[hidden] { display: none; }
 .app > header { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: 1.6rem 1.3rem 1rem; margin-bottom: 1.1rem; }
 .app > header h1 { margin: 0; flex: 1 1 14rem; font-size: clamp(1.7rem, 4.5vw, 2.6rem); }
 .app > header h1 a { color: inherit; text-decoration: none; }

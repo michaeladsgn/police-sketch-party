@@ -95,6 +95,8 @@ full.addEventListener("click", () => {
 const isFull = CONFIG.edition === "full";
 const unlocked = () => isFull || store.get("unlocked", false) === true;
 $("#keyBox").hidden = !CONFIG.gumroadProductId;
+$("#demoBar").hidden = isFull; // only the online demo has a website to go back to
+if (CONFIG.gumroadUrl) $("#demoBuy").href = CONFIG.gumroadUrl; else $("#demoBuy").hidden = true;
 if (CONFIG.gumroadUrl) $("#buy").href = CONFIG.gumroadUrl; else $("#buy").hidden = true;
 $("#unlock").addEventListener("submit", async (e) => {
   e.preventDefault();

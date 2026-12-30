@@ -3,7 +3,7 @@ const TEXT = {
   title: ["Play · Police Sketch Party", "Игра · Полицейски портрет"],
   name: ["Police Sketch Party", "Полицейски портрет"],
   language: ["Language", "Език"], sections: ["Sections", "Раздели"],
-  full: ["Full screen", "Цял екран"],
+  full: ["Full screen", "Цял екран"], backHome: ["← About the game", "← За играта"], demoNav: ["Free demo", "Безплатна проба"],
   tRules: ["Rules", "Правила"], tDeck: ["Characters", "Герои"], tTeams: ["Teams", "Отбори"],
   tPlay: ["Play", "Игра"], tScore: ["Scores", "Резултати"], tGallery: ["Gallery", "Галерия"],
 
